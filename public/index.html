@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Booking Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <h1>🚗 RideShare</h1>
+      </div>
+      <div class="nav-links">
+        <button id="dashboardBtn" class="nav-btn active">Dashboard</button>
+        <button id="rideHistoryBtn" class="nav-btn">Rides</button>
+      </div>
+    </nav>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="view active">
+      <div class="dashboard-grid">
+        <!-- Booking Form -->
+        <div class="booking-panel">
+          <h2>Book a Ride</h2>
+          <form id="bookingForm">
+            <div class="form-group">
+              <label for="pickupInput">Pickup Location</label>
+              <input type="text" id="pickupInput" placeholder="Search or click on map" required>
+              <input type="hidden" id="pickupLat">
+              <input type="hidden" id="pickupLng">
+            </div>
+
+            <div class="form-group">
+              <label for="dropoffInput">Dropoff Location</label>
+              <input type="text" id="dropoffInput" placeholder="Search or click on map" required>
+              <input type="hidden" id="dropoffLat">
+              <input type="hidden" id="dropoffLng">
+            </div>
+
+            <div class="form-group">
+              <label for="vehicleType">Vehicle Type</label>
+              <select id="vehicleType" required>
+                <option value="">Select vehicle type</option>
+                <option value="economy">Economy</option>
+                <option value="comfort">Comfort</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduledTime">Scheduled Time</label>
+              <input type="datetime-local" id="scheduledTime" required>
+            </div>
+
+            <div class="fare-estimate" id="fareEstimate" style="display: none;">
+              <p>Estimated Fare: <strong id="estimatedFareAmount">$0.00</strong></p>
+              <p>Distance: <strong id="estimatedDistance">0 km</strong></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Book Ride</button>
+          </form>
+        </div>
+
+        <!-- Map -->
+        <div class="map-panel">
+          <h2>Select Locations</h2>
+          <div id="bookingMap" class="map"></div>
+          <div class="map-info">
+            <p><span class="map-marker pickup-marker">📍</span> Click to set pickup</p>
+            <p><span class="map-marker dropoff-marker">📍</span> Click to set dropoff</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rides History View -->
+    <div id="ridesHistoryView" class="view">
+      <div class="rides-container">
+        <h2>Your Rides</h2>
+        <div id="ridesList" class="rides-list">
+          <p class="loading">Loading rides...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ride Details Modal -->
+  <div id="rideDetailsModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="rideDetailsContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Ride Tracking Modal -->
+  <div id="rideTrackingModal" class="modal">
+    <div class="modal-content tracking-modal">
+      <span class="close">&times;</span>
+      <h2>Ride Tracking</h2>
+      <div class="tracking-grid">
+        <div id="trackingMap" class="map"></div>
+        <div class="tracking-info">
+          <div id="driverInfo" class="driver-info"></div>
+          <div id="rideStatus" class="ride-status"></div>
+          <button id="closeTrackingBtn" class="btn btn-primary">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
